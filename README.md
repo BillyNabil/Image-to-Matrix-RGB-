@@ -1,15 +1,47 @@
-# Aplikasi Konversi Gambar ke Matriks RGB
+# 🎨 Advanced Image Processing & Matrix Converter
 
-Aplikasi Python dengan GUI untuk mengkonversi gambar menjadi matriks RGB dengan preview visual.
+**Version 2.0** - Full-Featured Image Processing Application
 
-## Fitur
+Aplikasi Python dengan GUI untuk pengolahan citra dan konversi gambar menjadi matriks RGB dengan 15+ operasi image processing.
 
-- 📁 Upload gambar (PNG, JPG, JPEG, BMP, GIF, TIFF)
-- 🖼️ Preview gambar di panel kiri
-- 📊 Tampilan matriks RGB di panel kanan
-- 💾 Export matriks ke berbagai format (TXT, CSV, NPY)
-- 🎨 Interface yang user-friendly dengan Tkinter
-- 📏 Informasi dimensi dan ukuran gambar
+## ✨ Fitur Utama
+
+### 📁 File Operations
+- Upload gambar (PNG, JPG, JPEG, BMP, GIF, TIFF)
+- Upload gambar kedua untuk operasi dual-image
+- Export gambar hasil processing
+- Export matriks ke berbagai format (TXT, CSV, NPY)
+- Reset ke gambar original
+
+### 🎨 Color Operations
+- **Invert** - Efek negative
+- **Grayscale** - Konversi ke skala abu-abu
+- **Brightness** - Slider interaktif (0.1x - 3.0x)
+
+### ➕ Arithmetic Operations (Dual Image)
+- **Add** - Penjumlahan dua gambar
+- **Subtract** - Pengurangan untuk deteksi perubahan
+- **Multiply** - Perkalian pixel
+- **Divide** - Pembagian pixel
+- **Blend 50/50** - Penggabungan smooth
+
+### � Boolean Operations (Bitwise)
+- **AND** - Intersection
+- **OR** - Union
+- **XOR** - Exclusive OR
+- **NOT** - Bitwise inversion
+
+### 📐 Geometric Operations
+- **Rotate** - 90°, 180°, 270°
+- **Flip** - Horizontal & Vertical
+- **Zoom** - 50%, 150%, 200%
+- **Translate** - Custom X/Y offset
+
+### 🖼️ Display Features
+- Dual image preview (Image 1 & Image 2)
+- Real-time matrix display dengan coordinate headers
+- Hover pixel information (coordinates, RGB, HEX, color preview)
+- Auto-update setelah setiap operasi
 
 ## Instalasi
 
@@ -20,23 +52,35 @@ Aplikasi Python dengan GUI untuk mengkonversi gambar menjadi matriks RGB dengan 
 pip install -r requirements.txt
 ```
 
-## Cara Menggunakan
+## 🚀 Cara Menggunakan
 
 1. Jalankan aplikasi:
 
 ```bash
-python image_to_matrix.py
+python image_to_matrix_advanced.py
 ```
 
-2. Klik tombol **"📁 Upload Gambar"** untuk memilih gambar
-3. Preview gambar akan muncul di panel kiri
-4. Matriks RGB akan ditampilkan di panel kanan dengan format:
-   ```
-   Row 0: [255,255,255] [255,255,255] ...
-   Row 1: [128,128,128] [255,0,0] ...
-   ```
-5. Klik **"💾 Export Matriks"** untuk menyimpan matriks ke file
-6. Klik **"🗑️ Clear"** untuk membersihkan tampilan
+2. **Single Image Operations** (Panel Kiri):
+   - Klik **"📁 Upload Image 1"** untuk memilih gambar
+   - Gunakan tombol Color Operations (Invert, Grayscale)
+   - Adjust brightness dengan slider
+   - Aplikasikan Geometric Operations (Rotate, Flip, Zoom, Translate)
+   - Preview gambar di panel kiri bawah
+
+3. **Dual Image Operations** (Panel Tengah):
+   - Klik **"📁 Upload Image 2"** untuk gambar kedua
+   - Pilih Arithmetic Operations (Add, Subtract, dll)
+   - Atau gunakan Boolean Operations (AND, OR, XOR, NOT)
+   - Image 2 otomatis di-resize sesuai Image 1
+
+4. **View Results** (Panel Kanan):
+   - Matrix RGB otomatis update setelah operasi
+   - Hover mouse di preview untuk lihat info pixel
+   - Tampil: Koordinat (X,Y), RGB values, HEX color, color preview
+
+5. **Export**:
+   - Klik **"💾 Export Image"** untuk save hasil processing
+   - Klik **"� Export Matrix"** untuk save matriks (TXT/CSV/NPY)
 
 ## Format Export
 
@@ -58,13 +102,81 @@ Setiap pixel direpresentasikan sebagai array [R, G, B] dengan nilai 0-255:
 - NumPy
 - Tkinter (biasanya sudah include dalam Python)
 
-## Screenshot
+## 🎨 UI Layout
 
-Aplikasi menampilkan:
-- Panel kiri: Preview gambar dengan scrollbar
-- Panel kanan: Matriks RGB dalam format text
-- Status bar di bawah untuk informasi status
+```
+┌─────────────────────┬─────────────────────┬──────────────────┐
+│  LEFT PANEL         │  MIDDLE PANEL       │  RIGHT PANEL     │
+│  Single Image Ops   │  Two Images Ops     │  Display         │
+├─────────────────────┼─────────────────────┼──────────────────┤
+│ • File Operations   │ • Upload Image 2    │ • Pixel Info     │
+│ • Color Ops         │ • Arithmetic Ops    │ • RGB Matrix     │
+│ • Brightness Slider │ • Boolean Ops       │ • Hover Details  │
+│ • Geometric Ops     │                     │                  │
+│ • Image 1 Preview   │ • Image 2 Preview   │ • Auto-update    │
+└─────────────────────┴─────────────────────┴──────────────────┘
+```
 
-## Catatan
+## 📖 Documentation
 
-Untuk gambar yang besar (>100x100 pixels), aplikasi akan menanyakan apakah Anda ingin menampilkan semua data atau hanya sample 50x50 pixels untuk performa yang lebih baik.
+- **README.md** (this file) - Quick start guide
+- **README_V2.md** - Detailed documentation dengan complete feature list
+- **UPDATE_INFO.md** - Comprehensive update information & use cases
+
+**👉 Untuk panduan lengkap, baca [README_V2.md](README_V2.md)**
+
+## 💡 Use Case Examples
+
+### Enhance Dark Photo
+```
+Upload → Brightness 1.8x → Export
+```
+
+### Detect Changes
+```
+Upload Image 1 → Upload Image 2 → Subtract → See differences
+```
+
+### Create Composite
+```
+Upload Image 1 → Upload Image 2 → Blend 50/50 → Export
+```
+
+## 🎓 Educational Value
+
+Perfect untuk:
+- ✅ Tugas Pengolahan Citra Digital
+- ✅ Lab Computer Vision
+- ✅ Memahami transformasi matrix
+- ✅ Eksperimen image processing
+- ✅ Visualisasi algoritma
+
+## 📊 Version History
+
+- **v2.0** (Current) - Advanced image processing dengan dual control panels
+- **v1.0** - Basic image to matrix converter
+
+## 🐛 Known Issues
+
+- Large images (>100x100) show 30x30 matrix sample untuk performa
+- Image 2 auto-resize dapat mengubah aspect ratio
+- Translation operation menambahkan zero padding di edges
+
+## 📞 Contact
+
+**Developer**: Billy Nabil
+- GitHub: [@BillyNabil](https://github.com/BillyNabil)
+- Email: billynabil.nb123@gmail.com
+- Repository: [Image-to-Matrix-RGB-](https://github.com/BillyNabil/Image-to-Matrix-RGB-)
+
+## ⭐ Support
+
+Jika project ini membantu:
+- ⭐ Star repository ini
+- 🐛 Report bugs di Issues
+- 💡 Suggest features
+- 📢 Share ke teman kuliah!
+
+---
+
+**Made with ❤️ for Pengolahan Citra Course**
